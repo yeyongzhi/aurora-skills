@@ -1,0 +1,795 @@
+{
+  "version": 1,
+  "colorSpace": "sRGB",
+  "families": [
+    {
+      "id": "classic",
+      "label": "经典七色",
+      "note": "本仓库 UI 预设，不宣称为光谱或统一行业标准。",
+      "colors": [
+        {
+          "id": "classic-red",
+          "label": "红",
+          "hex": "#EF4444",
+          "onColor": "#000000"
+        },
+        {
+          "id": "classic-orange",
+          "label": "橙",
+          "hex": "#F97316",
+          "onColor": "#000000"
+        },
+        {
+          "id": "classic-yellow",
+          "label": "黄",
+          "hex": "#EAB308",
+          "onColor": "#000000"
+        },
+        {
+          "id": "classic-green",
+          "label": "绿",
+          "hex": "#22C55E",
+          "onColor": "#000000"
+        },
+        {
+          "id": "classic-blue",
+          "label": "蓝",
+          "hex": "#3B82F6",
+          "onColor": "#000000"
+        },
+        {
+          "id": "classic-indigo",
+          "label": "靛",
+          "hex": "#6366F1",
+          "onColor": "#000000"
+        },
+        {
+          "id": "classic-violet",
+          "label": "紫",
+          "hex": "#8B5CF6",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "morandi",
+      "label": "莫兰迪色系",
+      "note": "本仓库设计的低饱和灰调配色，不是画家作品取样或官方标准。",
+      "colors": [
+        {
+          "id": "morandi-dusty-rose",
+          "label": "灰玫瑰",
+          "hex": "#B58B8D",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-rose-beige",
+          "label": "藕荷灰",
+          "hex": "#C4A3A6",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-clay",
+          "label": "陶土",
+          "hex": "#B58A78",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-oat",
+          "label": "燕麦",
+          "hex": "#C9BAA5",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-sand",
+          "label": "沙米",
+          "hex": "#D5C9B5",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-sage",
+          "label": "鼠尾草",
+          "hex": "#A3AD9B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-olive",
+          "label": "灰橄榄",
+          "hex": "#92977E",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-eucalyptus",
+          "label": "桉叶灰绿",
+          "hex": "#8FA89B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-mist-blue",
+          "label": "雾霾蓝",
+          "hex": "#8FA3B0",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-slate-blue",
+          "label": "烟灰蓝",
+          "hex": "#7C8E9B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-lavender",
+          "label": "灰薰衣草",
+          "hex": "#A49BB0",
+          "onColor": "#000000"
+        },
+        {
+          "id": "morandi-warm-gray",
+          "label": "暖岩灰",
+          "hex": "#A6A09A",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "solar-terms",
+      "label": "中国传统二十四节气色系",
+      "note": "按节气物候意象原创配色；节气为传统文化名称，色名与 HEX 对应关系为本仓库设计，不是国家标准或历史定值。",
+      "colors": [
+        {
+          "id": "solar-terms-lichun",
+          "label": "立春·柳芽",
+          "hex": "#B7C68B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-yushui",
+          "label": "雨水·烟雨",
+          "hex": "#A8BFBC",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-jingzhe",
+          "label": "惊蛰·初雷",
+          "hex": "#8FAD91",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-chunfen",
+          "label": "春分·桃夭",
+          "hex": "#E8B4B8",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-qingming",
+          "label": "清明·新柳",
+          "hex": "#8FAF78",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-guyu",
+          "label": "谷雨·茶青",
+          "hex": "#6F8F72",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-lixia",
+          "label": "立夏·槐绿",
+          "hex": "#6E9B83",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-xiaoman",
+          "label": "小满·麦青",
+          "hex": "#A8B878",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-mangzhong",
+          "label": "芒种·麦芒",
+          "hex": "#C7B36B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-xiazhi",
+          "label": "夏至·荷粉",
+          "hex": "#D995A3",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-xiaoshu",
+          "label": "小暑·竹影",
+          "hex": "#5C8F78",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-dashu",
+          "label": "大暑·榴火",
+          "hex": "#C65B4B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-liqiu",
+          "label": "立秋·初金",
+          "hex": "#C4A35A",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-chushu",
+          "label": "处暑·秋禾",
+          "hex": "#B59B72",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-bailu",
+          "label": "白露·露白",
+          "hex": "#D7E0D9",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-qiufen",
+          "label": "秋分·桂黄",
+          "hex": "#D6AE55",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-hanlu",
+          "label": "寒露·远黛",
+          "hex": "#718B91",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-shuangjiang",
+          "label": "霜降·枫丹",
+          "hex": "#B65B4A",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-lidong",
+          "label": "立冬·松墨",
+          "hex": "#45645B",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "solar-terms-xiaoxue",
+          "label": "小雪·薄霜",
+          "hex": "#DCE5E8",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-daxue",
+          "label": "大雪·雪青",
+          "hex": "#C8D3DF",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-dongzhi",
+          "label": "冬至·玄青",
+          "hex": "#344A5E",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "solar-terms-xiaohan",
+          "label": "小寒·冰蓝",
+          "hex": "#A9C7D6",
+          "onColor": "#000000"
+        },
+        {
+          "id": "solar-terms-dahan",
+          "label": "大寒·藏蓝",
+          "hex": "#283F57",
+          "onColor": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "reference-signature",
+      "label": "经典名色",
+      "note": "名称和 HEX 均按用户提供的图片标注录入；不代表品牌官方标准、颜料标准或任何品牌授权。",
+      "colors": [
+        {
+          "id": "reference-signature-klein-blue",
+          "label": "克莱因蓝",
+          "hex": "#012EA7",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "reference-signature-burgundy-red",
+          "label": "勃艮第红",
+          "hex": "#900021",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "reference-signature-tiffany-blue",
+          "label": "蒂芙尼蓝",
+          "hex": "#7CC9BF",
+          "onColor": "#000000"
+        },
+        {
+          "id": "reference-signature-hermes-orange",
+          "label": "爱马仕橙",
+          "hex": "#F37021",
+          "onColor": "#000000"
+        },
+        {
+          "id": "reference-signature-prussian-blue",
+          "label": "普鲁士蓝",
+          "hex": "#043253",
+          "onColor": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "hue-red",
+      "label": "红色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-red-scarlet",
+          "label": "正红／大红",
+          "hex": "#FF0000",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-red-wine",
+          "label": "酒红／勃艮第红",
+          "hex": "#722F37",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-red-brick",
+          "label": "砖红",
+          "hex": "#B22222",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-red-rose-bean",
+          "label": "豆沙红",
+          "hex": "#D48A8A",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-red-coral",
+          "label": "珊瑚红",
+          "hex": "#FF7F50",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-red-cerise",
+          "label": "玫红",
+          "hex": "#FF0080",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "hue-orange",
+      "label": "橙色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-orange-pure",
+          "label": "纯橙",
+          "hex": "#FF7A00",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-orange-tangerine",
+          "label": "橘橙",
+          "hex": "#FF9500",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-orange-warm",
+          "label": "暖橙",
+          "hex": "#FFA048",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-orange-apricot",
+          "label": "杏色",
+          "hex": "#F7D9C4",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-orange-pumpkin",
+          "label": "南瓜橙",
+          "hex": "#E67E22",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-orange-burnt",
+          "label": "焦橙",
+          "hex": "#CC5500",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "hue-yellow",
+      "label": "黄色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-yellow-bright",
+          "label": "亮黄",
+          "hex": "#FFD60A",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-yellow-lemon",
+          "label": "柠檬黄",
+          "hex": "#FFF44F",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-yellow-gold",
+          "label": "金黄",
+          "hex": "#FFD700",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-yellow-cream",
+          "label": "奶油黄",
+          "hex": "#FFF2CC",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-yellow-mustard",
+          "label": "芥末黄",
+          "hex": "#C9A227",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-yellow-ochre",
+          "label": "赭黄",
+          "hex": "#C99700",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "hue-green",
+      "label": "绿色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-green-grass",
+          "label": "草绿",
+          "hex": "#7CBA42",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-green-mint",
+          "label": "薄荷绿",
+          "hex": "#98D8B0",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-green-emerald",
+          "label": "翡翠绿",
+          "hex": "#2E8B57",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-green-forest",
+          "label": "森林绿",
+          "hex": "#228B22",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-green-olive",
+          "label": "橄榄绿",
+          "hex": "#808000",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-green-pine",
+          "label": "松绿",
+          "hex": "#2F5D50",
+          "onColor": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "hue-cyan",
+      "label": "青色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-cyan-pure",
+          "label": "青色",
+          "hex": "#00BFC1",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-cyan-turquoise",
+          "label": "绿松石青",
+          "hex": "#40E0D0",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-cyan-teal",
+          "label": "水鸭青",
+          "hex": "#008080",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-cyan-lake",
+          "label": "湖青",
+          "hex": "#4BA8A9",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-cyan-ice",
+          "label": "冰青",
+          "hex": "#B9E5E8",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-cyan-peacock",
+          "label": "孔雀青",
+          "hex": "#007D82",
+          "onColor": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "hue-blue",
+      "label": "蓝色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-blue-sky",
+          "label": "天空蓝",
+          "hex": "#87CEEB",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-blue-azure",
+          "label": "蔚蓝",
+          "hex": "#007FFF",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-blue-royal",
+          "label": "宝蓝",
+          "hex": "#4169E1",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-blue-navy",
+          "label": "海军蓝",
+          "hex": "#000080",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-blue-steel",
+          "label": "钢蓝",
+          "hex": "#4682B4",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-blue-mist",
+          "label": "雾蓝",
+          "hex": "#A6C8DF",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "hue-indigo",
+      "label": "靛色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-indigo-classic",
+          "label": "经典靛",
+          "hex": "#4B0082",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-indigo-deep",
+          "label": "深靛",
+          "hex": "#312E81",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-indigo-iris",
+          "label": "鸢尾靛",
+          "hex": "#5856D6",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-indigo-denim",
+          "label": "牛仔靛",
+          "hex": "#3F51B5",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-indigo-mist",
+          "label": "雾靛",
+          "hex": "#9FA8DA",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-indigo-night",
+          "label": "夜靛",
+          "hex": "#252A4A",
+          "onColor": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "hue-violet",
+      "label": "紫色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-violet-grape",
+          "label": "葡萄紫",
+          "hex": "#6F2DA8",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-violet-lavender",
+          "label": "薰衣草紫",
+          "hex": "#B57EDC",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-violet-lilac",
+          "label": "丁香紫",
+          "hex": "#C8A2C8",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-violet-wisteria",
+          "label": "藤紫",
+          "hex": "#C9A0DC",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-violet-plum",
+          "label": "梅紫",
+          "hex": "#8E4585",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-violet-deep",
+          "label": "深紫",
+          "hex": "#5B2C6F",
+          "onColor": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "hue-pink",
+      "label": "粉色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-pink-sakura",
+          "label": "樱花粉",
+          "hex": "#FFB7C5",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-pink-rose",
+          "label": "玫瑰粉",
+          "hex": "#F48FB1",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-pink-peach",
+          "label": "蜜桃粉",
+          "hex": "#FFD1DC",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-pink-blush",
+          "label": "胭脂粉",
+          "hex": "#E8A0A8",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-pink-dusty",
+          "label": "烟粉",
+          "hex": "#C48B9F",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-pink-magenta",
+          "label": "洋红",
+          "hex": "#D63384",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "hue-brown",
+      "label": "棕色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-brown-coffee",
+          "label": "咖啡棕",
+          "hex": "#6F4E37",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-brown-caramel",
+          "label": "焦糖棕",
+          "hex": "#C68E17",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-brown-chestnut",
+          "label": "栗棕",
+          "hex": "#954535",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-brown-cocoa",
+          "label": "可可棕",
+          "hex": "#7B5B4C",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-brown-camel",
+          "label": "驼色",
+          "hex": "#C19A6B",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-brown-beige",
+          "label": "米杏",
+          "hex": "#D8C3A5",
+          "onColor": "#000000"
+        }
+      ]
+    },
+    {
+      "id": "hue-neutral",
+      "label": "中性色系",
+      "note": "按色相或视觉用途归类的本仓库 UI 预设；名称仅作识别，不表示唯一标准色值。",
+      "colors": [
+        {
+          "id": "hue-neutral-ink",
+          "label": "墨黑",
+          "hex": "#18181B",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-neutral-charcoal",
+          "label": "炭灰",
+          "hex": "#3F3F46",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-neutral-slate",
+          "label": "石板灰",
+          "hex": "#64748B",
+          "onColor": "#FFFFFF"
+        },
+        {
+          "id": "hue-neutral-silver",
+          "label": "银灰",
+          "hex": "#CBD5E1",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-neutral-ivory",
+          "label": "象牙白",
+          "hex": "#FFFFF0",
+          "onColor": "#000000"
+        },
+        {
+          "id": "hue-neutral-snow",
+          "label": "雪白",
+          "hex": "#FAFAFA",
+          "onColor": "#000000"
+        }
+      ]
+    }
+  ]
+}

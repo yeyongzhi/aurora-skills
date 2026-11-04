@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
-import { History, Moon, Sun } from '@lucide/vue'
+import AppearanceSettings from './AppearanceSettings.vue'
+import { History, Moon, Settings, Sun } from '@lucide/vue'
 import {
   DialogClose,
   DialogContent,
@@ -30,6 +31,7 @@ defineProps<{
 const query = defineModel<string>('query', { required: true })
 const emit = defineEmits<{ toggleTheme: [] }>()
 const isChangelogOpen = shallowRef(false)
+const isSettingsOpen = shallowRef(false)
 
 const skillEntries = computed(() => skillsPayload.categories
   .filter((category) => !category.meta)
@@ -52,19 +54,25 @@ const skillEntries = computed(() => skillsPayload.categories
 
     <div class="topbar-search">
       <Input id="library-search" v-model="query" placeholder="搜索名称、标签或内容…" aria-label="搜索技能库" />
-      <kbd class="shortcut-key">/</kbd>
-    </div>
-
     <div class="topbar-stats" aria-live="polite">
       {{ stats.categories }} 个分类 <span aria-hidden="true">·</span>
       {{ stats.skills }} 个 skill <span aria-hidden="true">·</span>
       {{ stats.files }} 个文件<span v-if="stats.templates"> <span aria-hidden="true">·</span> {{ stats.templates }} 个模板</span>
     </div>
+      <kbd class="shortcut-key">/</kbd>
+    </div>
 
-    <Button variant="ghost" size="sm" class="changelog-trigger" @click="isChangelogOpen = true">
-      <History :size="15" />
-      <span>更新日志</span>
-    </Button>
+
+
+    <div class="topbar-actions">
+    <Tooltip>
+      <TooltipTrigger as-child>
+        <Button variant="outline" size="icon" aria-label="更新日志" @click="isChangelogOpen = true">
+          <History :size="16" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>更新日志</TooltipContent>
+    </Tooltip>
 
     <Tooltip>
       <TooltipTrigger as-child>
@@ -75,6 +83,15 @@ const skillEntries = computed(() => skillsPayload.categories
       </TooltipTrigger>
       <TooltipContent>{{ theme === 'dark' ? '切换到浅色模式' : '切换到深色模式' }}</TooltipContent>
     </Tooltip>
+    <Tooltip>
+      <TooltipTrigger as-child>
+        <Button variant="outline" size="icon" aria-label="设置" @click="isSettingsOpen = true">
+          <Settings :size="16" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>设置</TooltipContent>
+    </Tooltip>
+    </div>
   </header>
   <DialogPortal>
     <DialogOverlay class="changelog-overlay" />
@@ -116,5 +133,22 @@ const skillEntries = computed(() => skillsPayload.categories
       </ScrollArea>
     </DialogContent>
   </DialogPortal>
+  </DialogRoot>
+  <DialogRoot v-model:open="isSettingsOpen">
+    <DialogPortal>
+      <DialogOverlay class="changelog-overlay" />
+      <DialogContent class="changelog-dialog appearance-dialog">
+        <div class="changelog-dialog-header">
+          <div>
+            <DialogTitle class="changelog-title">设置</DialogTitle>
+            <DialogDescription class="changelog-description">调整技能库的显示偏好</DialogDescription>
+          </div>
+          <DialogClose as-child>
+            <Button variant="ghost" size="icon" aria-label="关闭设置">×</Button>
+          </DialogClose>
+        </div>
+        <AppearanceSettings />
+      </DialogContent>
+    </DialogPortal>
   </DialogRoot>
 </template>

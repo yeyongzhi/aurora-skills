@@ -1,28 +1,23 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Synchronize repository skills to one or more Agent skill directories.
 
 .DESCRIPTION
-    Uses directory junctions by default, with an optional copy compatibility mode.
-    Targets may be passed with -TargetDir or stored in scripts/skill-targets.json.
+    Uses Windows directory junctions. Read targets from root skill-targets.json only.
+    Creates skill-targets.json from the root example on first run.
     Pruning is opt-in and only removes junctions that point inside this repository.
 
 .EXAMPLE
     .\link-skills.ps1
 .EXAMPLE
-    .\link-skills.ps1 -TargetDir "$env:USERPROFILE\.agents\skills", "$env:USERPROFILE\.workbuddy\skills"
+    .\link-skills.ps1 -WhatIf
 .EXAMPLE
-    .\link-skills.ps1 -TargetDir "D:\agent-skills" -Prune -WhatIf
+    .\link-skills.ps1 -Prune -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
 param(
     [string]$RepoRoot,
-    [Alias('WorkbuddySkills')]
-    [string[]]$TargetDir,
-    [ValidateSet('Junction', 'Copy')]
-    [string]$Mode = 'Junction',
-    [switch]$Force,
     [switch]$Prune,
     [switch]$Json
 )
@@ -42,8 +37,7 @@ if (-not $RepoRoot) {
 }
 $RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\', '/')
 $sortSkills = Join-Path $RepoRoot 'sort-skills'
-$configPath = Join-Path $RepoRoot 'scripts\skill-targets.json'
-
+$configPath = Join-Path $RepoRoot 'skill-targets.json'
 function Write-Status {
     param([string]$Message, [ConsoleColor]$Color = [ConsoleColor]::Gray)
     if (-not $Json) {
@@ -86,22 +80,43 @@ if (-not (Test-Path -LiteralPath $sortSkills -PathType Container)) {
     throw "sort-skills not found at $sortSkills"
 }
 
-if (-not $TargetDir -or $TargetDir.Count -eq 0) {
-    if (Test-Path -LiteralPath $configPath -PathType Leaf) {
-        $config = Get-Content -Raw -Encoding UTF8 -LiteralPath $configPath | ConvertFrom-Json
-        $TargetDir = @($config.targets)
+if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) {
+    $examplePath = Join-Path $RepoRoot 'skill-targets.example.json'
+    if (-not (Test-Path -LiteralPath $examplePath -PathType Leaf)) {
+        throw "Configuration example not found: $examplePath"
     }
-    if (-not $TargetDir -or $TargetDir.Count -eq 0) {
-        $TargetDir = @((Join-Path $env:USERPROFILE '.agents\skills'))
+    if ($PSCmdlet.ShouldProcess($configPath, 'Create local target configuration from example')) {
+        Copy-Item -LiteralPath $examplePath -Destination $configPath
+    }
+    # WhatIf reads the example without creating the local configuration.
+    $configReadPath = $examplePath
+}
+else {
+    $configReadPath = $configPath
+}
+try {
+    $config = Get-Content -Raw -Encoding UTF8 -LiteralPath $configReadPath | ConvertFrom-Json
+}
+catch {
+    throw "Invalid JSON in $configReadPath : $($_.Exception.Message)"
+}
+if ($config.targets -isnot [array] -or $config.targets.Count -eq 0) {
+    throw 'skill-targets.json must contain a non-empty targets array.'
+}
+foreach ($entry in $config.targets) {
+    if ($entry -isnot [string] -or [string]::IsNullOrWhiteSpace($entry)) {
+        throw 'Each targets entry must be a non-empty directory path.'
     }
 }
-
-$targets = @(
-    $TargetDir |
-        Where-Object { $_ } |
-        ForEach-Object { Resolve-FullPath -Path $_ -BasePath $RepoRoot } |
-        Sort-Object -Unique
-)
+$targets = @($config.targets | ForEach-Object { Resolve-FullPath -Path $_ -BasePath $RepoRoot } | Sort-Object -Unique)
+foreach ($target in $targets) {
+    if ($target -eq $RepoRoot -or (Test-PathInside -Child $target -Parent $RepoRoot)) {
+        throw "Target must be outside the repository: $target"
+    }
+    if ((Test-Path -LiteralPath $target) -and -not (Test-Path -LiteralPath $target -PathType Container)) {
+        throw "Target is not a directory: $target"
+    }
+}
 
 $skillFiles = @(Get-ChildItem -Path $sortSkills -Recurse -Filter 'SKILL.md' -File -Force)
 $maintenanceSkill = Join-Path $RepoRoot '.agents\skills\maintain-aurora-skills\SKILL.md'
@@ -138,62 +153,34 @@ foreach ($target in $targets) {
         continue
     }
 
-    Write-Status "==> Synchronizing $($skills.Count) skills to $target ($Mode)" Cyan
+    Write-Status "==> Synchronizing $($skills.Count) skills to $target (Junction)" Cyan
 
     foreach ($name in ($skills.Keys | Sort-Object)) {
         $source = $skills[$name]
         $destination = Join-Path $target $name
         $existing = Get-Item -LiteralPath $destination -Force -ErrorAction SilentlyContinue
 
-        if ($Mode -eq 'Junction') {
-            if ($existing) {
-                $linkTarget = Get-LinkTarget -Item $existing
-                if ($linkTarget -and $linkTarget.Equals($source, [StringComparison]::OrdinalIgnoreCase)) {
-                    $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='unchanged'; Path=$destination })
-                    Write-Status "  = $name" DarkGray
-                    continue
-                }
-                $ownedLink = $linkTarget -and (Test-PathInside -Child $linkTarget -Parent $RepoRoot)
-                if (-not $Force -and -not $ownedLink) {
-                    $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='conflict'; Path=$destination })
-                    Write-Status "  ! $name (existing path is not managed by this repository)" Yellow
-                    continue
-                }
-                if ($PSCmdlet.ShouldProcess($destination, 'Replace existing skill entry')) {
-                    if ($linkTarget) {
-                        [IO.Directory]::Delete($destination, $false)
-                    }
-                    else {
-                        Remove-Item -LiteralPath $destination -Recurse -Force
-                    }
-                }
-            }
-            if (-not (Test-Path -LiteralPath $destination) -and $PSCmdlet.ShouldProcess($destination, "Create junction to $source")) {
-                New-Item -ItemType Junction -Path $destination -Target $source | Out-Null
-                $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='linked'; Path=$destination })
-                Write-Status "  + $name" Green
-            }
-        }
-        else {
-            if ($existing -and -not $Force) {
-                $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='skipped'; Path=$destination })
-                Write-Status "  = $name (exists; use -Force to refresh copy)" Yellow
+        if ($existing) {
+            $linkTarget = Get-LinkTarget -Item $existing
+            if ($linkTarget -and $linkTarget.Equals($source, [StringComparison]::OrdinalIgnoreCase)) {
+                $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='unchanged'; Path=$destination })
+                Write-Status "  = $name" DarkGray
                 continue
             }
-            if ($existing -and $PSCmdlet.ShouldProcess($destination, 'Replace copied skill')) {
-                $linkTarget = Get-LinkTarget -Item $existing
-                if ($linkTarget) {
-                    [IO.Directory]::Delete($destination, $false)
-                }
-                else {
-                    Remove-Item -LiteralPath $destination -Recurse -Force
-                }
+            $ownedLink = $linkTarget -and (Test-PathInside -Child $linkTarget -Parent $RepoRoot)
+            if (-not $ownedLink) {
+                $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='conflict'; Path=$destination })
+                Write-Status "  ! $name (existing path is not managed by this repository)" Yellow
+                continue
             }
-            if (-not (Test-Path -LiteralPath $destination) -and $PSCmdlet.ShouldProcess($destination, "Copy skill from $source")) {
-                Copy-Item -LiteralPath $source -Destination $destination -Recurse
-                $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='copied'; Path=$destination })
-                Write-Status "  + $name" Green
+            if ($PSCmdlet.ShouldProcess($destination, 'Replace repository skill junction')) {
+                [IO.Directory]::Delete($destination, $false)
             }
+        }
+        if (-not (Test-Path -LiteralPath $destination) -and $PSCmdlet.ShouldProcess($destination, "Create junction to $source")) {
+            New-Item -ItemType Junction -Path $destination -Target $source | Out-Null
+            $results.Add([pscustomobject]@{ Target=$target; Skill=$name; Status='linked'; Path=$destination })
+            Write-Status "  + $name" Green
         }
     }
 

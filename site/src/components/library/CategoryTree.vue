@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue'
-import { BookOpen, ChevronDown, ChevronRight, ChevronUp, FileCode2, FileText, Folder, Star } from '@lucide/vue'
+import { BookOpen, ChevronDown, ChevronRight, ChevronUp, FileCode2, FileText, Folder, PanelLeftClose, PanelLeftOpen, Star } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -8,6 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import type { VisibleCategory } from '@/types/skills'
 
 const props = defineProps<{
+  collapsed: boolean
   categories: VisibleCategory[]
   selectedPath: string | null
   favorites: string[]
@@ -17,6 +18,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   selectFile: [path: string]
+  toggleSidebar: []
   toggleFavorites: []
 }>()
 
@@ -73,8 +75,8 @@ function toggleAll() {
 </script>
 
 <template>
-  <aside class="sidebar" aria-label="Skill 目录">
-    <div class="sidebar-head">
+  <aside class="sidebar" :class="{ 'sidebar-collapsed': collapsed }" aria-label="Skill 目录">
+    <div v-show="!collapsed" class="sidebar-head">
       <div class="eyebrow">Your toolkit</div>
       <h1 class="sidebar-title">资源目录</h1>
       <div class="sidebar-subtitle">按场景探索可复用的能力与参考资料。</div>
@@ -103,7 +105,7 @@ function toggleAll() {
       </div>
     </div>
 
-    <ScrollArea class="tree-scroll">
+    <ScrollArea v-show="!collapsed" class="tree-scroll">
       <div v-if="categories.length" class="tree-list">
         <section v-for="{ category, skills } in categories" :key="category.name" class="tree-category">
           <Button
@@ -166,5 +168,16 @@ function toggleAll() {
         {{ favoritesOnly && !favorites.length ? '还没有收藏内容' : '没有找到匹配内容' }}
       </div>
     </ScrollArea>
+    <div class="sidebar-footer">
+      <Tooltip>
+        <TooltipTrigger as-child>
+          <Button variant="ghost" size="icon" :aria-label="collapsed ? '展开侧边栏' : '收起侧边栏'" :aria-expanded="!collapsed" @click="emit('toggleSidebar')">
+            <PanelLeftOpen v-if="collapsed" />
+            <PanelLeftClose v-else />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="right">{{ collapsed ? '展开侧边栏' : '收起侧边栏' }}</TooltipContent>
+      </Tooltip>
+    </div>
   </aside>
 </template>

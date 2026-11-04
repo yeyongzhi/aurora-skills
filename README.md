@@ -1,127 +1,113 @@
 # aurora-skills
 
-个人 Agent Skill 仓库。收集日常反复用到的能力，打包成可被 AI Agent 自动发现、自动加载的 skill。
+维护一份 Agent Skill 仓库，通过目录链接同步到多个 Agent 的 Skill 目录。仓库是真源，修改已链接的文件立即生效。
 
-每个 skill = 一个目录 + 一份 `SKILL.md`（YAML frontmatter 描述触发条件，正文描述执行步骤），可选带 `scripts/`、`references/`、`assets/`。
-
----
-
-## 目录结构
-
-一级目录按**使用场景**划分（不按技术栈，否则类目会爆炸）：
-
-| 目录 | 说明 | 典型内容 |
-| --- | --- | --- |
-| [`development/`](sort-skills/development) | 软件开发 | 语言速查、框架约定、调试排错、重构、代码审查、测试 |
-| [`devops/`](sort-skills/devops) | 工程与运维 | 环境搭建、构建、CI/CD、Docker、K8s、Git 工作流、部署发布、监控告警 |
-| [`data-ai/`](sort-skills/data-ai) | 数据与 AI | 数据清洗、分析、可视化、爬虫、LLM 应用、Prompt 工程 |
-| [`office-docs/`](sort-skills/office-docs) | 文档与办公 | Word / Excel / PPT / PDF / Markdown 互转、报告图表、会议纪要 |
-| [`media/`](sort-skills/media) | 媒体创作 | 图片、视频、音频、3D、设计稿处理 |
-| [`system/`](sort-skills/system) | 系统与本机 | 磁盘、进程、网络、性能诊断、系统配置（Windows / Linux） |
-| [`research/`](sort-skills/research) | 信息研究 | 搜索检索、竞品调研、资讯聚合、事实核查、技术选型 |
-| [`productivity/`](sort-skills/productivity) | 效率与事务 | 日程、待办、笔记、邮件、文件整理、个人自动化 |
-| [`learning/`](sort-skills/learning) | 学习成长 | 备考计划、知识梳理、读书笔记、学习路线 |
-| [`finance/`](sort-skills/finance) | 金融与商业 | 投资分析、记账、财报解读、商业/咨询分析框架 |
-
-> 以上 10 个分类目录统一收在 **`sort-skills/`** 下。仓库是唯一数据源；推荐通过 `scripts/link-skills.ps1` 将 Skill 以 junction 形式映射到 `~/.agents/skills/` 或其他 Agent 目录。
-
-**所有 skill 都放在 `sort-skills/<类>/` 下**（上表的 10 个分类）；`_templates/` 仍是顶层模板源，不在 `sort-skills` 内。
-
-以下目录是仓库基础设施；只有项目级维护 Skill 会被同步，但不会进入业务站点：
-
-```
-_templates/    skill 模板，新建 skill 时复制
-_archive/      废弃但有参考价值的 skill，不参与安装与检索
-scripts/       仓库工具：安装、校验、站点生成
-site/          浏览站点（GitHub Pages 源目录）
-.agents/skills/maintain-aurora-skills/  项目级仓库维护 Skill，不进入业务分类和浏览站点
-```
+**本机同步目前仅支持 Windows（PowerShell 5.1+），无需安装 Python 或 Node.js。** 浏览站点和开发工具是可选功能。
 
 ## 快速开始
 
+1. 克隆仓库，在仓库根目录打开 PowerShell。
+2. 运行唯一同步入口：
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1
+   ```
+
+   首次运行会从根目录 `skill-targets.example.json` 创建 `skill-targets.json`，并同步到默认的 `%USERPROFILE%\.agents\skills`。
+
+3. 需要同步到多个目录时，编辑根目录 `skill-targets.json`，再执行同一命令：
+
+   ```json
+   {
+     "targets": [
+       "%USERPROFILE%\\.agents\\skills",
+       "%USERPROFILE%\\.workbuddy\\skills"
+     ]
+   }
+   ```
+
+也可以在首次运行前复制示例并填写自己的目标目录。支持 `%USERPROFILE%` 环境变量、绝对路径，以及相对于仓库根目录的路径；重复目录会自动去重。配置格式错误或目标列表为空会报错，不会回退到其他目录。
+
+`skill-targets.json` 保存本机路径，被 Git 忽略；示例随仓库分发。旧的 `scripts/skill-targets.json` 不再读取，请将目标目录填写到根目录配置。
+
+## 日常使用
+
+| 操作 | 需要做什么 |
+| --- | --- |
+| 修改已链接 Skill 的内容 | 保存即可，所有目标立即生效 |
+| 新增或移动 Skill | 再运行同步命令 |
+| 删除 Skill 后清理旧链接 | 运行同步命令并加 `-Prune` |
+| 拉取仓库更新 | `git pull --ff-only`，然后运行同步命令 |
+
 ```powershell
-# 默认用 junction 同步到 ~/.agents/skills，源文件修改即时生效
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1
+# 仅预览，不创建配置、目录或链接
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1 -WhatIf
 
-# 一次同步到多个 Agent 目录
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1 `
-  -TargetDir "$env:USERPROFILE\.agents\skills","$env:USERPROFILE\.workbuddy\skills"
-
-# 预览将要执行的清理；确认后去掉 -WhatIf
+# 预览清理，再去掉 -WhatIf 执行
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1 -Prune -WhatIf
-
-# 兼容复制模式
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Force
 ```
 
-也可以复制 `scripts/skill-targets.example.json` 为被 Git 忽略的 `scripts/skill-targets.json`，保存本机的多个目标目录。
+脚本递归发现 `sort-skills/` 中的 `SKILL.md`，按目录名平铺链接到每个目标。分类层级不影响 Agent 加载，但 Skill 目录名必须全仓库唯一。
 
-```bash
-# macOS / Linux：默认软链到 ~/.agents/skills，加 -c 改为复制
-./scripts/install.sh
-./scripts/install.sh -t ~/.claude/skills
+- 使用 Windows junction，不复制内容；保留仓库目录，不要删除链接的源文件夹。
+- 重复同步会跳过正确链接，移动后的本仓库链接会更新。
+- 同名真实目录或其他仓库链接会报告冲突并保留，不提供强制覆盖。
+- `-Prune` 仅清理指向当前仓库且不再属于当前 Skill 列表的链接，不删除目标中的普通目录。
+- 同步不会自动拉取远程仓库，也不会自动提交代码。
+
+## 维护 Skill
+
+```text
+sort-skills/<分类>/<skill-name>/
+  SKILL.md
+  scripts/       可选的辅助脚本
+  references/    可选的参考资料
+  assets/        可选的资源
 ```
 
-安装脚本会递归查找所有 `SKILL.md`，**平铺**安装到目标目录（忽略源目录层级），因此分类可以随意调整而不影响加载。
+复制 `_templates/skill-template/` 开始编写：目录名与 YAML frontmatter 的 `name` 保持一致，使用小写连字符命名；`description` 写清用途与触发条件。分类按使用场景组织，无需预先建立空分类。
 
-## 在线浏览
+项目维护 Skill 位于 `.agents/skills/maintain-aurora-skills/`，会一起同步，帮助 AI 维护仓库；不进入浏览站点。`_archive/` 保存归档内容，不参与同步。
 
-站点：https://yeyongzhi.github.io/aurora-skills/
+普通内容维护只需编辑文件并按上表同步。需要本地校验时，首次安装 Python 依赖，然后运行：
 
-左侧是可展开的分类目录树，右侧是文件阅读区。支持搜索 Skill 标题、分类、标签、文件名与正文（按 `/` 聚焦）、收藏筛选、深浅主题、Markdown/源码切换、复制、文件锚点直链，以及查看所有 Skill 的标题、用途和创建/更新日期。
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/build-site.py          # 生成 site/data/skills.js
-python scripts/build-site.py --check  # 仅检查生成数据是否过期
-```
-
-本地启动站点：
-
-```bash
-cd site
-pnpm install
-pnpm dev
-```
-
-运行 `pnpm run build` 会先刷新技能数据，再执行 Vue 类型检查并构建到 `site/dist/`。浏览器需要通过本地开发服务器访问；不要直接双击 `site/index.html`。
-
-每次 push 到 `master`，[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) 会自动重新生成并部署，线上始终是最新的。**首次使用需到仓库 Settings → Pages → Source 选择 GitHub Actions。**
-
-## 新建一个 skill
-
-```bash
-cp -r _templates/skill-template sort-skills/<类>/<skill-name>
-# 然后编辑 sort-skills/<类>/<skill-name>/SKILL.md
-```
-
-规范要点：
-
-1. **目录名 = `name` 字段**，必须一致，全小写连字符（`kebab-case`）。
-2. **一个 skill 只归一个类**。归属有歧义时，看"用户会用什么话提出这个需求"，而不是看它用了什么技术。交叉属性写进 `tags`。
-3. **`description` 决定能不能被触发**，这是整个 skill 最关键的字段。写清楚「做什么」+「什么时候用」，中英文触发词都带上。
-4. 超过 300 行的内容拆到 `references/`，脚本放 `scripts/`，不要让 `SKILL.md` 变成大杂烩。
-
-完整规范见 [`_templates/skill-template/SKILL.md`](_templates/skill-template/SKILL.md)。
-
-## 维护
-
-```bash
+```powershell
 python -m pip install -r requirements.txt
 python scripts/lint-skills.py --strict
-python -m unittest discover -s tests -v
-python scripts/build-site.py
-python scripts/build-site.py --check
 ```
 
-校验器会同时检查 `sort-skills/` 与 `.agents/skills/`；生成器只发布业务 Skill 和模板。生成结果具有确定性，内容没有变化时不会重写文件。
+工具脚本或站点代码变更时再运行开发检查；CI 会自动执行校验、测试和站点构建：
 
-分级规则：单个分类下超过 8 个 skill 时，再拆二级目录（如 `sort-skills/development/languages/`）。**不要提前分层**——空目录会劝退自己。
+```powershell
+python -m unittest discover -s tests -v
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/test-link-skills.ps1
+cd site
+pnpm install
+pnpm run build
+```
 
-## 归类决策
+同步回归测试仅在 Windows 运行，并使用临时目录隔离，不修改用户的 Agent 目录。
 
-拿不准放哪时，按这个顺序问：
+## 可选：浏览站点
 
-1. 它是**产出物**还是**过程**？产出文档 → `office-docs`；产出代码/改代码 → `development`。
-2. 用户描述需求时说的是**业务意图**还是**工具名**？说工具名（"帮我配 Docker"）→ 按工具所在的运维场景；说意图（"我想知道该买哪只"）→ `finance`。
-3. 还是拿不准 → 放 `productivity`，并在 `tags` 里补线索。放错位置可以 `git mv`，不要卡住不动。
+在线浏览：https://yeyongzhi.github.io/aurora-skills/
+
+站点支持搜索、收藏、Markdown/源码阅读、复制、文档目录和外观设置。仅浏览或同步 Skill 不需要启动站点。
+
+本地预览需要 Python、Node.js 和 pnpm：
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/build-site.py
+cd site
+pnpm install
+pnpm dev --configLoader native
+```
+
+Skill 内容更新后，本地运行 `python scripts/build-site.py` 刷新浏览数据；同步功能不依赖此步骤。`pnpm run build` 会自动生成数据、检查类型并构建到 `site/dist/`。
+
+GitHub Actions 在 PR 中校验和构建，在主分支推送后部署同一份产物到 Pages。首次启用需要在仓库 Settings → Pages 中选择 GitHub Actions；仓库地址和 Pages 路径由使用者自行配置。
+
+## 许可证
+
+仓库原创代码和 Skill 内容采用 [MIT License](LICENSE)。第三方代码及资源遵循各自许可证，见相应文件及 `site/vendor/` 中的许可证声明。

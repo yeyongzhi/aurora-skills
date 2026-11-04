@@ -23,10 +23,11 @@ import xml from 'highlight.js/lib/languages/xml'
 import yaml from 'highlight.js/lib/languages/yaml'
 import 'highlight.js/styles/github.css'
 import {
-  ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, ExternalLink, FileText, Star,
+  ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, ExternalLink, FileText, PanelLeftOpen, Star,
 } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { ButtonGroup } from '@/components/ui/button-group'
 import { Separator } from '@/components/ui/separator'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -35,6 +36,7 @@ import { skillsPayload } from '@/data/skills'
 import type { Skill, SkillFile } from '@/types/skills'
 
 const props = defineProps<{
+  sidebarCollapsed: boolean
   file: SkillFile | null
   skill: Skill | null
   mode: 'render' | 'raw'
@@ -43,11 +45,10 @@ const props = defineProps<{
   nameCopied: boolean
   previousFile: SkillFile | null
   nextFile: SkillFile | null
-  position: number
-  total: number
 }>()
 
 const emit = defineEmits<{
+  expandSidebar: []
   changeMode: [mode: 'render' | 'raw']
   toggleFavorite: []
   copy: []
@@ -174,28 +175,7 @@ onUpdated(highlightMarkdown)
               <TabsTrigger value="raw" class="px-3 text-xs">源码</TabsTrigger>
             </TabsList>
           </Tabs>
-          <div class="flex items-center gap-1" role="group" aria-label="文件信息与收藏">
-            <Tooltip>
-              <TooltipTrigger as-child>
-                <Button variant="ghost" size="icon" class="icon-control" :aria-label="`文件大小：${humanSize(file.size)}`">
-                  <FileText />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>文件大小：{{ humanSize(file.size) }}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger as-child>
-                <Button variant="ghost" size="icon" class="icon-control" aria-label="查看 Skill 创建和更新时间">
-                  <Clock />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <div class="flex flex-col gap-1">
-                  <span>创建日期：{{ skill.createdAt || '—' }}</span>
-                  <span>更新日期：{{ skill.updatedAt || '—' }}</span>
-                </div>
-              </TooltipContent>
-            </Tooltip>
+          <ButtonGroup aria-label="收藏与复制">
             <Tooltip>
               <TooltipTrigger as-child>
                 <Button variant="outline" size="icon" class="icon-control" :aria-label="isFavorite ? '取消收藏' : '收藏此文件'" @click="emit('toggleFavorite')">
@@ -204,10 +184,9 @@ onUpdated(highlightMarkdown)
               </TooltipTrigger>
               <TooltipContent>{{ isFavorite ? '取消收藏' : '加入收藏' }}</TooltipContent>
             </Tooltip>
-          </div>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button variant="outline" size="sm" class="action-button" aria-label="复制 Skill 名称" @click="emit('copyName')">
+              <Button variant="outline" size="default" class="action-button" aria-label="复制 Skill 名称" @click="emit('copyName')">
                 <Check v-if="nameCopied" data-icon="inline-start" />
                 <Copy v-else data-icon="inline-start" />
                 <span class="desktop-label">{{ nameCopied ? '已复制名称' : '复制名称' }}</span>
@@ -217,7 +196,7 @@ onUpdated(highlightMarkdown)
           </Tooltip>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button size="sm" class="action-button" aria-label="复制文件内容" @click="emit('copy')">
+              <Button variant="outline" size="default" class="action-button" aria-label="复制文件内容" @click="emit('copy')">
                 <Check v-if="copied" :size="14" />
                 <Copy v-else :size="14" />
                 <span class="desktop-label">{{ copied ? '已复制' : '复制内容' }}</span>
@@ -225,6 +204,7 @@ onUpdated(highlightMarkdown)
             </TooltipTrigger>
             <TooltipContent>{{ copied ? '已复制到剪贴板' : '复制文件内容' }}</TooltipContent>
           </Tooltip>
+          </ButtonGroup>
         </div>
       </header>
 
@@ -253,7 +233,35 @@ onUpdated(highlightMarkdown)
       </div>
 
       <footer class="reader-footer">
-        <div>{{ position }} / {{ total }} 个资源</div>
+        <div class="flex items-center gap-1" role="group" aria-label="文件信息">
+          <Tooltip v-if="sidebarCollapsed">
+            <TooltipTrigger as-child>
+              <Button variant="ghost" size="icon" aria-label="展开侧边栏" @click="emit('expandSidebar')"><PanelLeftOpen /></Button>
+            </TooltipTrigger>
+            <TooltipContent>展开侧边栏</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <Button variant="ghost" size="icon" class="icon-control" :aria-label="`文件大小：${humanSize(file.size)}`">
+                <FileText />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>文件大小：{{ humanSize(file.size) }}</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <Button variant="ghost" size="icon" class="icon-control" aria-label="查看 Skill 创建和更新时间">
+                <Clock />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <div class="flex flex-col gap-1">
+                <span>创建日期：{{ skill.createdAt || '—' }}</span>
+                <span>更新日期：{{ skill.updatedAt || '—' }}</span>
+              </div>
+            </TooltipContent>
+          </Tooltip>
+        </div>
         <div class="flex items-center gap-2">
           <Button variant="ghost" size="sm" :disabled="!previousFile" @click="previousFile && emit('navigate', previousFile.path)">
             <ArrowLeft :size="14" /> 上一个

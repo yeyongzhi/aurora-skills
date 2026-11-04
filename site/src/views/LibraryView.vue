@@ -11,15 +11,12 @@ import { useLibrarySearch } from '@/composables/useLibrarySearch'
 import { useTheme } from '@/composables/useTheme'
 import { useLibraryStore } from '@/stores/library'
 
+const sidebarCollapsed = shallowRef(false)
 const library = useLibraryStore()
 const { favorites, toggleFavorite } = useFavorites()
 const { query, favoritesOnly, visibleCategories } = useLibrarySearch(library.categories, favorites)
 const { theme, toggleTheme } = useTheme()
 const currentIsFavorite = computed(() => Boolean(library.selectedPath && favorites.value.includes(library.selectedPath)))
-const position = computed(() => {
-  const index = library.allFiles.findIndex((file) => file.path === library.selectedPath)
-  return index < 0 ? 0 : index + 1
-})
 
 function onHashChange() {
   if (!window.location.hash) return
@@ -150,8 +147,10 @@ watch(() => library.currentFile?.path, (path) => {
   <TooltipProvider>
   <div class="library-shell">
     <LibraryHeader v-model:query="query" :stats="library.stats" :theme="theme" :current-skill="library.currentSkill" @toggle-theme="changeTheme" />
-    <div class="workspace">
+    <div class="workspace" :class="{ 'workspace-sidebar-collapsed': sidebarCollapsed }">
       <CategoryTree
+        :collapsed="sidebarCollapsed"
+        @toggle-sidebar="sidebarCollapsed = !sidebarCollapsed"
         :categories="visibleCategories"
         :selected-path="library.selectedPath"
         :favorites="favorites"
@@ -162,6 +161,8 @@ watch(() => library.currentFile?.path, (path) => {
       />
       <main class="workspace-main">
         <ReaderPanel
+          :sidebar-collapsed="sidebarCollapsed"
+          @expand-sidebar="sidebarCollapsed = false"
           :file="library.currentFile"
           :skill="library.currentSkill"
           :mode="library.mode"
@@ -170,8 +171,6 @@ watch(() => library.currentFile?.path, (path) => {
           :name-copied="isNameCopied"
           :previous-file="library.previousFile"
           :next-file="library.nextFile"
-          :position="position"
-          :total="library.allFiles.length"
           @change-mode="library.setMode"
           @toggle-favorite="toggleCurrentFavorite"
           @copy="copyCurrentFile"
@@ -180,7 +179,7 @@ watch(() => library.currentFile?.path, (path) => {
         />
       </main>
     </div>
-    <Toaster :theme="theme" position="top-center" rich-colors />
+    <Toaster :theme="theme" position="top-center" />
   </div>
   </TooltipProvider>
 </template>

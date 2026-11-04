@@ -7,7 +7,7 @@ metadata:
     - skill-authoring
     - repository-maintenance
     - synchronization
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # 维护 aurora-skills
@@ -26,25 +26,21 @@ metadata:
 
 1. 开始前检查 `git status --short`，保留用户已有改动，不覆盖无关文件。
 2. 新建 Skill 时，先根据用户需求确定分类和名称，再从 `_templates/skill-template/` 创建目录并填写内容。修改或移动 Skill 时，先检查相关引用和脚本路径。
-3. 完成内容变更后，在仓库根目录运行：
+3. 根据变更范围校验：
+   - 普通 Skill 内容维护：检查 frontmatter、目录名及引用路径；需要本地格式校验时运行 `python scripts/lint-skills.py --strict`。Python 依赖只在缺失时安装，不要求每次安装或执行完整测试。
+   - 修改工具脚本：运行对应测试。同步脚本用 `powershell -NoProfile -ExecutionPolicy Bypass -File tests/test-link-skills.ps1`，Python 工具用 `python -m unittest discover -s tests -v`。
+   - 修改站点代码：在 `site/` 运行 `pnpm run build`，该命令自动生成站点数据并检查类型。
+   - 仅维护 Skill 不必构建站点；需要本地预览内容时运行 `python scripts/build-site.py`。CI 自动校验并构建站点，不要求提交生成数据更新。
+4. 同步使用唯一入口，读取根目录 `skill-targets.json`：
 
    ```powershell
-   python -m pip install -r requirements.txt
-   python scripts/lint-skills.py --strict
-   python -m unittest discover -s tests -v
-   python scripts/build-site.py
-   python scripts/build-site.py --check
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1
    ```
 
-4. 校验成功后执行同步。优先使用用户明确指定的目标目录：
+   首次运行从根目录 `skill-targets.example.json` 生成本机配置。用户新增、修改或移除持久同步目录时，只维护根目录 JSON 的 `targets` 数组，保留其他已有目标；支持 `%USERPROFILE%` 环境变量。配置被 Git 忽略，不读取旧配置或命令行目标目录，不支持复制或强制覆盖。当前同步仅支持 Windows。
 
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\link-skills.ps1 -TargetDir "C:\path\to\agent\skills"
-   ```
-
-   用户未指定时，脚本默认同步到 `~/.agents/skills`；也可以在被 Git 忽略的 `scripts/skill-targets.json` 中配置多个目标。清理失效链接必须显式传入 `-Prune`，执行前优先用 `-WhatIf` 预览。
-
-5. 汇报变更的 Skill、校验结果、实际同步目标以及创建/更新/跳过的链接。除非用户明确要求，不提交、不推送，也不发布站点。
+   清理失效链接显式加 `-Prune`，先使用 `-Prune -WhatIf` 预览。配置为空或无效时停止并报告，不擅自回退到其他目录。
+5. 汇报变更的 Skill、实际执行的校验、同步目标及结果。除非用户明确要求，不提交、不推送，也不发布站点。
 
 ## 同步语义
 

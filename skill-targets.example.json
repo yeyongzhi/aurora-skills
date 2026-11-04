@@ -1,0 +1,5 @@
+{
+  "targets": [
+    "%USERPROFILE%\\.agents\\skills"
+  ]
+}
