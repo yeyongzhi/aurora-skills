@@ -1,0 +1,7 @@
+{
+  "targets": [
+    "%USERPROFILE%\\.agents\\skills",
+    "%USERPROFILE%\\.codebuddy\\skills",
+    "%USERPROFILE%\\.claude\\skills"
+  ]
+}

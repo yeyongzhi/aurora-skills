@@ -11,6 +11,3 @@ site/.pnpm-cache/
 site/.pnpm-store/
 site/.pnpm-home/
 site/.vite/
-
-# Local Agent skill destinations
-/skill-targets.json
