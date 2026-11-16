@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ChevronDown, ChevronRight, ListTree } from '@lucide/vue'
+import { ChevronDown, ChevronRight, ChevronUp, ListTree } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export interface OutlineHeading {
   id: string
@@ -35,9 +36,15 @@ function toggle(id: string) {
         <ChevronDown v-if="open" data-icon="inline-end" />
         <ChevronRight v-else data-icon="inline-end" />
       </Button>
-      <Button v-if="open && parents.size" variant="ghost" size="sm" @click="collapsed = collapsed.size ? new Set() : new Set(parents)">
-        {{ collapsed.size ? '全部展开' : '全部收起' }}
-      </Button>
+      <Tooltip v-if="open && parents.size">
+        <TooltipTrigger as-child>
+          <Button variant="ghost" size="icon-sm" :aria-label="collapsed.size ? '全部展开' : '全部收起'" @click="collapsed = collapsed.size ? new Set() : new Set(parents)">
+            <ChevronDown v-if="collapsed.size" aria-hidden="true" />
+            <ChevronUp v-else aria-hidden="true" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{{ collapsed.size ? '全部展开' : '全部收起' }}</TooltipContent>
+      </Tooltip>
     </CardTitle>
     </CardHeader>
     <CardContent v-show="open" class="flex min-h-0 flex-col">

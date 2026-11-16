@@ -97,11 +97,15 @@ function toggleAll() {
           <TooltipContent side="right">{{ favoritesOnly ? '显示全部文件' : `查看收藏（${favorites.length}）` }}</TooltipContent>
         </Tooltip>
         <span class="favorite-count">{{ favorites.length }} 项收藏</span>
-        <Button size="sm" variant="ghost" class="ml-auto" @click="toggleAll">
-          <ChevronDown v-if="!allExpanded" :size="14" />
-          <ChevronUp v-else :size="14" />
-          {{ allExpanded ? '全部折叠' : '全部展开' }}
-        </Button>
+        <Tooltip>
+          <TooltipTrigger as-child>
+            <Button size="icon-sm" variant="ghost" class="ml-auto" :aria-label="allExpanded ? '全部收起' : '全部展开'" @click="toggleAll">
+              <ChevronDown v-if="!allExpanded" aria-hidden="true" />
+              <ChevronUp v-else aria-hidden="true" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{{ allExpanded ? '全部收起' : '全部展开' }}</TooltipContent>
+        </Tooltip>
       </div>
     </div>
 
