@@ -31,7 +31,7 @@ function toggle(id: string) {
   <Card size="sm" class="document-outline" role="complementary" aria-label="文档目录">
     <CardHeader class="shrink-0">
     <CardTitle class="outline-header">
-      <Button variant="ghost" size="sm" :aria-expanded="open" aria-controls="document-outline-items" @click="open = !open">
+      <Button variant="ghost" size="sm" class="aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50" :aria-expanded="open" aria-controls="document-outline-items" @click="open = !open">
         <ListTree data-icon="inline-start" /> 文档目录
         <ChevronDown v-if="open" data-icon="inline-end" />
         <ChevronRight v-else data-icon="inline-end" />
@@ -51,7 +51,7 @@ function toggle(id: string) {
     <ScrollArea v-show="open" class="outline-items">
     <nav id="document-outline-items" aria-label="章节导航">
       <div v-for="heading in visible" :key="heading.id" class="outline-row" :style="{ paddingLeft: `${heading.ancestors.length * 12}px` }">
-        <Button v-if="parents.has(heading.id)" variant="ghost" size="icon" class="outline-toggle" :aria-label="`${collapsed.has(heading.id) ? '展开' : '收起'}${heading.text}`" :aria-expanded="!collapsed.has(heading.id)" @click="toggle(heading.id)">
+        <Button v-if="parents.has(heading.id)" variant="ghost" size="icon" class="outline-toggle aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50" :aria-label="`${collapsed.has(heading.id) ? '展开' : '收起'}${heading.text}`" :aria-expanded="!collapsed.has(heading.id)" @click="toggle(heading.id)">
           <ChevronRight v-if="collapsed.has(heading.id)" />
           <ChevronDown v-else />
         </Button>
