@@ -3,6 +3,7 @@
     "%USERPROFILE%\\.agents\\skills",
     "%USERPROFILE%\\.codebuddy\\skills",
     "%USERPROFILE%\\.claude\\skills",
-    "%USERPROFILE%\\.codex\\skills"
+    "%USERPROFILE%\\.codex\\skills",
+    "%USERPROFILE%\\.workbuddy\\skills"
   ]
 }
