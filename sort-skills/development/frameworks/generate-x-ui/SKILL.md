@@ -30,6 +30,7 @@ version: 0.2.0
    - `src/components/ui/X<名>/`：`index.ts`（导出组件与公共类型）+ `index.vue`（实现）+ `constant.ts`（内置默认/映射表，命名 `X_<组件蛇形大写>_<用途>`）+ `api.md`（目标库视角 API 文档，标注对应 spec 来源）。
    - `XProps` 声明为 `Partial<对应库组件 Props>`（类型从目标库导入）；合并优先级恒为 `XProps.xxx ＞ 语义 prop ＞ 内置默认/全局`，spec behaviors 中的字段级例外优先。
    - 契约数据数组 → 目标库子组件/数据 prop 的转换按画像 §1/§7 手法（如 options→v-for 子组件、columns→v-for 列组件）。
+   - **双向绑定写法**：Vue 组合的 demo/示例/文档一律以 `v-model` 为主用例（conventions/xprops.md 写法推荐）；XProps.value/onChange 旧写法只允许出现在标注「迁移兼容/旧写法」的验收用例中。
    - **画像 §8 中标注「生成前须解决」的 P0 缺口适配方案必须落实**（如溢出 Tooltip 自实现、回调反查补齐、草稿缓冲、关闭分流、自绘 spinner）；P1 可降级项按画像方案降级。
    - **所有不支持/降级显式记录，禁止静默阉割**；契约正文与实现注释禁基准库专有名词。
    - demo 放 `src/views/test/`（按批次建页），覆盖该组件 spec **全部验收用例并标注用例编号**；提供全局尺寸/明暗切换控件。
