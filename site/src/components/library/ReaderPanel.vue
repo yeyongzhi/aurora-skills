@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUpdated, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, onUnmounted, onUpdated, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import DocumentOutline, { type OutlineHeading } from './DocumentOutline.vue'
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
@@ -23,7 +23,7 @@ import xml from 'highlight.js/lib/languages/xml'
 import yaml from 'highlight.js/lib/languages/yaml'
 import 'highlight.js/styles/github.css'
 import {
-  ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, ExternalLink, FileText, PanelLeftOpen, Star,
+  ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, ExternalLink, FileText, PanelLeftOpen, Star, Terminal,
 } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -32,6 +32,8 @@ import { Separator } from '@/components/ui/separator'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { copyText } from '@/composables/useClipboard'
+import { githubFileUrl, githubRawUrl } from '@/lib/repo'
 import { skillsPayload } from '@/data/skills'
 import type { Skill, SkillFile } from '@/types/skills'
 
@@ -70,7 +72,7 @@ function stripFrontmatter(content: string): string {
 
 const isMarkdown = computed(() => props.file?.lang === 'markdown')
 const categoryTitle = computed(() => {
-  const category = skillsPayload.categories.find((item) => item.skills.some((skill) => skill.dir === props.skill?.dir))
+  const category = skillsPayload?.categories.find((item) => item.skills.some((skill) => skill.dir === props.skill?.dir))
   return category?.title || category?.name || '资源'
 })
 const title = computed(() => {
@@ -98,6 +100,28 @@ const markdownDocument = computed(() => {
     element.id = heading.id
     headings.push(heading)
     stack.push(heading)
+  })
+  // 站内锚点以外统一新窗口打开，避免渲染中的链接把用户带离技能库。
+  document.querySelectorAll('a').forEach((element) => {
+    const href = element.getAttribute('href')
+    if (href && !href.startsWith('#')) {
+      element.setAttribute('target', '_blank')
+      element.setAttribute('rel', 'noopener noreferrer')
+    }
+  })
+  // 代码块包一层定位容器并注入复制按钮；点击由模板上的事件委托统一处理。
+  document.querySelectorAll('pre').forEach((pre) => {
+    const wrap = document.createElement('div')
+    wrap.className = 'code-block-wrap'
+    pre.replaceWith(wrap)
+    wrap.append(pre)
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'code-copy-btn'
+    button.textContent = '复制'
+    button.setAttribute('aria-label', '复制代码')
+    button.dataset.codeCopy = ''
+    wrap.append(button)
   })
   return { html: document.body.innerHTML, headings }
 })
@@ -147,16 +171,43 @@ function humanSize(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
 }
 
-function githubFileUrl(path: string): string {
-  return `https://github.com/yeyongzhi/aurora-skills/blob/master/${path.split('/').map(encodeURIComponent).join('/')}`
-}
-
 function handleMode(value: string | number) {
   if (value === 'render' || value === 'raw') emit('changeMode', value)
 }
 
+async function handleMarkdownClick(event: MouseEvent) {
+  const target = event.target
+  if (!(target instanceof HTMLElement)) return
+  const button = target.closest<HTMLButtonElement>('[data-code-copy]')
+  if (!button) return
+  const code = button.parentElement?.querySelector('code')?.textContent ?? ''
+  if (!code || !await copyText(code)) return
+  button.textContent = '已复制'
+  button.classList.add('is-copied')
+  window.setTimeout(() => {
+    button.textContent = '复制'
+    button.classList.remove('is-copied')
+  }, 1500)
+}
+
+const SYNC_COMMAND = 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\link-skills.ps1'
+const isSyncCopied = shallowRef(false)
+let syncCopyTimer: ReturnType<typeof setTimeout> | undefined
+async function copySyncCommand() {
+  if (!await copyText(SYNC_COMMAND)) return
+  isSyncCopied.value = true
+  if (syncCopyTimer) clearTimeout(syncCopyTimer)
+  syncCopyTimer = setTimeout(() => { isSyncCopied.value = false }, 1500)
+}
+
+const IMAGE_SUFFIX_RE = /\.(png|jpe?g|gif|webp|svg|ico|bmp|avif)$/i
+const isImage = computed(() => Boolean(props.file && props.file.binary && IMAGE_SUFFIX_RE.test(props.file.name)))
+const imageFailed = shallowRef(false)
+watch(() => props.file?.path, () => { imageFailed.value = false })
+
 onMounted(highlightMarkdown)
 onUpdated(highlightMarkdown)
+onUnmounted(() => { if (syncCopyTimer) clearTimeout(syncCopyTimer) })
 </script>
 
 <template>
@@ -204,6 +255,16 @@ onUpdated(highlightMarkdown)
             </TooltipTrigger>
             <TooltipContent>{{ copied ? '已复制到剪贴板' : '复制文件内容' }}</TooltipContent>
           </Tooltip>
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <Button variant="outline" size="default" class="action-button" aria-label="复制同步命令" @click="copySyncCommand">
+                <Check v-if="isSyncCopied" :size="14" />
+                <Terminal v-else :size="14" />
+                <span class="desktop-label">{{ isSyncCopied ? '已复制命令' : '同步命令' }}</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>复制 link-skills.ps1 同步命令，把仓库 Skill 链接到本机 Agent 目录</TooltipContent>
+          </Tooltip>
           </ButtonGroup>
         </div>
       </header>
@@ -222,10 +283,16 @@ onUpdated(highlightMarkdown)
 
           <Separator class="reader-divider" />
 
-          <div v-if="file.binary" class="notice">这是一个二进制文件，无法在页面内显示。请从 GitHub 下载。</div>
+          <div v-if="file.binary && (!isImage || imageFailed)" class="notice">
+            这是一个二进制文件，无法在页面内显示。请从 <a :href="githubFileUrl(file.path)" target="_blank" rel="noopener noreferrer">GitHub</a> 下载。
+          </div>
+          <figure v-else-if="file.binary" class="binary-preview">
+            <img :src="githubRawUrl(file.path)" :alt="file.name" loading="lazy" @error="imageFailed = true" />
+            <figcaption class="binary-preview-caption">图片预览来自 GitHub 原始文件</figcaption>
+          </figure>
           <div v-else-if="file.truncated" class="notice">文件超过 512 KB，此处只显示前 512 KB；复制内容也会被截断。</div>
 
-          <article v-if="mode === 'render' && isMarkdown && !file.binary" ref="markdown-content" class="markdown-body" v-html="markdownHtml" />
+          <article v-if="mode === 'render' && isMarkdown && !file.binary" ref="markdown-content" class="markdown-body" @click="handleMarkdownClick" v-html="markdownHtml" />
           <pre v-else-if="!file.binary" class="raw-code"><code v-html="rawHtml" /></pre>
         </div>
       </ScrollArea>

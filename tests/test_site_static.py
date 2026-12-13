@@ -16,13 +16,24 @@ class StaticSiteTests(unittest.TestCase):
         self.assertTrue(sources)
         self.assertTrue(all(not source.startswith(("http://", "https://")) for source in sources))
         for source in sources:
-            self.assertTrue((SITE / source.lstrip("/\\")).is_file(), source)
+            self.assertTrue(self.resolve_site_asset(source).is_file(), source)
+
+    @staticmethod
+    def resolve_site_asset(source: str) -> Path:
+        """Resolve a script source against the site root, then the public dir."""
+        candidate = source.lstrip("/\\")
+        for base in (SITE, SITE / "public"):
+            path = base / candidate
+            if path.is_file():
+                return path
+        return SITE / candidate
 
     def test_markdown_is_sanitized_and_paths_are_encoded(self) -> None:
         reader = (SITE / "src" / "components" / "library" / "ReaderPanel.vue").read_text(encoding="utf-8")
+        repo_lib = (SITE / "src" / "lib" / "repo.ts").read_text(encoding="utf-8")
         store = (SITE / "src" / "stores" / "library.ts").read_text(encoding="utf-8")
         self.assertIn("DOMPurify.sanitize", reader)
-        self.assertIn("path.split('/').map(encodeURIComponent)", reader)
+        self.assertIn("path.split('/').map(encodeURIComponent)", repo_lib)
         self.assertIn("decodeURIComponent(window.location.hash.slice(1))", store)
 
     def test_bundle_has_no_volatile_timestamp(self) -> None:

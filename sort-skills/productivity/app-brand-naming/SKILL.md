@@ -1,14 +1,13 @@
 ---
 name: app-brand-naming
 description: 根据目标代码仓库或用户的一段产品描述，为应用软件设计英文品牌名、副标题和 Slogan。用户提到给软件取名、产品命名、品牌名、应用副标题、宣传语、app naming 或 tagline 时使用；不用于变量、函数或代码文件命名。
-metadata:
-  platform: all
-  tags:
-    - branding
-    - product
-    - naming
-    - copywriting
-  version: 1.0.0
+platform: all
+tags:
+  - branding
+  - product
+  - naming
+  - copywriting
+version: 1.0.0
 ---
 
 # 应用品牌命名

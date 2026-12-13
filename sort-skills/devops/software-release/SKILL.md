@@ -1,14 +1,14 @@
 ---
+
 name: software-release
 description: 构建、打包并发布软件，统一维护 SemVer 版本、主分支、GitHub 标签与安装包 Release，规范产品化 README，补齐 VitePress 产品文档站及主分支 GitHub Pages 自动部署，维护项目 Markdown 更新日志。用户要求构建发布、打包发布、发布新版本或 software release 时使用；仅运行开发服务器或单独排查构建错误时不适用。
-metadata:
-  platform: all
-  tags:
-    - build
-    - packaging
-    - release
-    - github
-  version: 1.2.4
+platform: all
+tags:
+  - build
+  - packaging
+  - release
+  - github
+version: 1.2.4
 ---
 
 # 软件构建与发布

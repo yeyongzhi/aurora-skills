@@ -1,14 +1,13 @@
 ---
 name: theme-color-palettes
 description: 为应用颜色配置、主题色切换、外观设置和配色选择器提供固定颜色预设及明暗适配规则。用户涉及主题色、系统换肤、颜色配置、莫兰迪色、二十四节气配色或 theme color/palette 时使用；不主动改造无关页面或替换用户指定的品牌色。
-metadata:
-  platform: all
-  tags:
-    - theme
-    - color-palettes
-    - appearance
-    - design-tokens
-  version: 0.2.0
+platform: all
+tags:
+  - theme
+  - color-palettes
+  - appearance
+  - design-tokens
+version: 0.2.0
 ---
 
 # 主题颜色预设

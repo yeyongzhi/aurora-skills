@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { highlightSegments } from '@/composables/useLibrarySearch'
 import type { VisibleCategory } from '@/types/skills'
 
 const props = defineProps<{
@@ -14,6 +15,7 @@ const props = defineProps<{
   favorites: string[]
   favoritesOnly: boolean
   filtering: boolean
+  highlightTerm: string
 }>()
 
 const emit = defineEmits<{
@@ -138,7 +140,7 @@ function toggleAll() {
                     <ChevronDown v-if="expandedSkills.has(skill.dir)" :size="13" />
                     <ChevronRight v-else :size="13" />
                     <BookOpen :size="14" class="skill-icon" />
-                    <span class="tree-label">{{ skill.name }}</span>
+                    <span class="tree-label"><template v-for="(segment, index) in highlightSegments(skill.name, highlightTerm)" :key="index"><mark v-if="segment.hit">{{ segment.text }}</mark><template v-else>{{ segment.text }}</template></template></span>
                     <Badge v-if="skill.platform && skill.platform !== 'all'" variant="outline" class="tree-platform-badge">{{ skill.platform === 'windows' ? 'win' : skill.platform }}</Badge>
                     <span class="tree-count">{{ files.length }}</span>
                   </Button>
@@ -159,7 +161,7 @@ function toggleAll() {
                 >
                   <FileText v-if="file.lang === 'markdown'" :size="13" />
                   <FileCode2 v-else :size="13" />
-                  <span class="tree-label">{{ file.name }}</span>
+                  <span class="tree-label"><template v-for="(segment, index) in highlightSegments(file.name, highlightTerm)" :key="index"><mark v-if="segment.hit">{{ segment.text }}</mark><template v-else>{{ segment.text }}</template></template></span>
                   <Star v-if="favorites.includes(file.path)" :size="12" class="tree-favorite" fill="currentColor" />
                 </Button>
               </div>
@@ -167,7 +169,7 @@ function toggleAll() {
           </div>
         </section>
       </div>
-      <div v-else class="empty-tree">
+      <div v-else class="empty-tree" role="status">
         <Folder :size="20" class="mx-auto mb-2 opacity-50" />
         {{ favoritesOnly && !favorites.length ? '还没有收藏内容' : '没有找到匹配内容' }}
       </div>

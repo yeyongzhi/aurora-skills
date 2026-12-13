@@ -92,7 +92,7 @@ pnpm run build
 
 在线浏览：https://yeyongzhi.github.io/aurora-skills/
 
-站点支持搜索、收藏、Markdown/源码阅读、复制、文档目录和外观设置。仅浏览或同步 Skill 不需要启动站点。
+站点支持搜索、收藏、Markdown/源码阅读、复制、图片预览、文档目录和外观设置。仅浏览或同步 Skill 不需要启动站点。
 
 本地预览需要 Python、Node.js 和 pnpm：
 
@@ -110,4 +110,4 @@ GitHub Actions 在 PR 中校验和构建，在主分支推送后部署同一份�
 
 ## 许可证
 
-仓库原创代码和 Skill 内容采用 [MIT License](LICENSE)。第三方代码及资源遵循各自许可证，见相应文件及 `site/vendor/` 中的许可证声明。
+仓库原创代码和 Skill 内容采用 [MIT License](LICENSE)。第三方依赖遵循各自许可证，详见 `site/pnpm-lock.yaml` 对应的依赖包声明。

@@ -1,12 +1,11 @@
 ---
 name: development-preflight
 description: 开发前检查 Git 分支、工作区、昨日提交与版本发布，并更新远端跟踪信息。用户要求开发前准备、开工前检查、仓库预检或 development preflight 时使用；仅询问单项 Git 状态时不适用。
-metadata:
-  platform: all
-  tags:
-    - git
-    - development
-  version: 1.0.0
+platform: all
+tags:
+  - git
+  - development
+version: 1.0.0
 ---
 
 # 开发前准备

@@ -6,6 +6,7 @@ tags:
   - interaction
   - application-design
   - settings
+version: 1.0.0
 ---
 
 # 应用交互与流程规范

@@ -1,14 +1,13 @@
 ---
 name: shadcn-vue-component-conventions
 description: 在采用 shadcn-vue 的 Vue 前端项目中，根据业务场景选择和组合统一的 UI 组件。用户要求使用 shadcn-vue 开发、调整或审查页面、表单、导航、反馈和交互时使用；不用于强制其他技术栈迁移组件库。
-metadata:
-  platform: all
-  tags:
-    - vue
-    - shadcn-vue
-    - ui-components
-    - frontend
-  version: 0.3.0
+platform: all
+tags:
+  - vue
+  - shadcn-vue
+  - ui-components
+  - frontend
+version: 0.3.0
 ---
 
 # shadcn-vue 组件使用规范

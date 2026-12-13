@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yeyongzhi.github.io/aurora-skills/sitemap.xml

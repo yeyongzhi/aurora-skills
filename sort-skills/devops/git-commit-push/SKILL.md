@@ -7,6 +7,7 @@ tags:
   - commit
   - push
   - workflow
+version: 1.0.0
 ---
 
 # Git 提交与推送

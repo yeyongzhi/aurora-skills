@@ -1,13 +1,12 @@
 ---
 name: maintain-aurora-skills
 description: 维护 aurora-skills 个人 Skill 仓库，包括新建、修改、移动、校验和同步 Skill。用户要求维护这个仓库、创建或调整 Skill、更新 Skill 分类，或把仓库 Skill 同步到 Agent 用户目录时使用；普通业务任务不使用本 Skill。
-metadata:
-  platform: windows
-  tags:
-    - skill-authoring
-    - repository-maintenance
-    - synchronization
-  version: 1.1.0
+platform: windows
+tags:
+  - skill-authoring
+  - repository-maintenance
+  - synchronization
+version: 1.1.0
 ---
 
 # 维护 aurora-skills

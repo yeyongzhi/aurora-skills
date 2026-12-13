@@ -17,6 +17,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { ScrollBar } from '@/components/ui/scroll-area'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { skillsPayload } from '@/data/skills'
+import { REPO_URL } from '@/lib/repo'
 import type { ThemeMode } from '@/composables/useTheme'
 import type { Skill, SkillStats } from '@/types/skills'
 
@@ -26,6 +27,7 @@ defineProps<{
   stats: SkillStats
   theme: ThemeMode
   currentSkill: Skill | null
+  resultSummary: string | null
 }>()
 
 const query = defineModel<string>('query', { required: true })
@@ -33,7 +35,7 @@ const emit = defineEmits<{ toggleTheme: [] }>()
 const isChangelogOpen = shallowRef(false)
 const isSettingsOpen = shallowRef(false)
 
-const skillEntries = computed(() => skillsPayload.categories
+const skillEntries = computed(() => (skillsPayload?.categories ?? [])
   .filter((category) => !category.meta)
   .flatMap((category) => category.skills.map((skill) => ({
     ...skill,
@@ -55,9 +57,12 @@ const skillEntries = computed(() => skillsPayload.categories
     <div class="topbar-search">
       <Input id="library-search" v-model="query" placeholder="搜索名称、标签或内容…" aria-label="搜索技能库" />
     <div class="topbar-stats" aria-live="polite">
-      {{ stats.categories }} 个分类 <span aria-hidden="true">·</span>
-      {{ stats.skills }} 个 skill <span aria-hidden="true">·</span>
-      {{ stats.files }} 个文件<span v-if="stats.templates"> <span aria-hidden="true">·</span> {{ stats.templates }} 个模板</span>
+      <span v-if="resultSummary">{{ resultSummary }}</span>
+      <template v-else>
+        {{ stats.categories }} 个分类 <span aria-hidden="true">·</span>
+        {{ stats.skills }} 个 skill <span aria-hidden="true">·</span>
+        {{ stats.files }} 个文件<span v-if="stats.templates"> <span aria-hidden="true">·</span> {{ stats.templates }} 个模板</span>
+      </template>
     </div>
       <kbd class="shortcut-key">/</kbd>
     </div>
@@ -96,7 +101,7 @@ const skillEntries = computed(() => skillsPayload.categories
       <TooltipTrigger as-child>
         <Button variant="outline" size="icon" as-child>
           <a
-            href="https://github.com/yeyongzhi/aurora-skills"
+            :href="REPO_URL"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="前往 GitHub"

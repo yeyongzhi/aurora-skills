@@ -10,8 +10,7 @@ tags:
   - tailwindcss
   - pinia
   - vue-router
-metadata:
-  short-description: 创建并验证 Vue shadcn-vue 模板
+version: 1.0.0
 ---
 
 # Shadcn Vue 简易模板

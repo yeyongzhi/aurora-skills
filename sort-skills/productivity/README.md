@@ -8,4 +8,6 @@
 
 **说明**：这是兜底分类，一个 skill 在别处都放不下时放这里，并在 `tags` 里补线索。
 
+**已有**：[`app-brand-naming`](app-brand-naming) —— 为应用软件设计英文品牌名、副标题和 Slogan（品牌与文案创作）。
+
 **举例**：`inbox-triage`、`daily-standup-digest`、`file-batch-rename`、`todo-sync`

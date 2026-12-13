@@ -1,14 +1,13 @@
 ---
 name: desktop-app-conventions
 description: 为单平台或跨平台桌面应用建立和实现统一的窗口布局、组件库使用、分类设置、全局外观偏好及本地数据存储。用户要求桌面应用布局、设置页面、外观设置、desktop app layout 或应用开发通用规范时使用；不用于普通网页布局或仅创建项目脚手架。
-metadata:
-  platform: all
-  tags:
-    - desktop-app
-    - app-layout
-    - settings
-    - appearance
-  version: 0.4.1
+platform: all
+tags:
+  - desktop-app
+  - app-layout
+  - settings
+  - appearance
+version: 0.4.1
 ---
 
 # 桌面应用布局与设置规范

@@ -1,13 +1,12 @@
 ---
 name: code-naming-conventions
 description: 为代码开发中的 Git 分支、静态资源、目录、文件、变量、常量、函数和类型等制定或应用分类命名规范。用户要求代码命名、开发取名规范、分支命名、变量命名或 naming conventions 时使用；不用于产品品牌命名。
-metadata:
-  platform: all
-  tags:
-    - naming
-    - development
-    - git
-  version: 1.0.0
+platform: all
+tags:
+  - naming
+  - development
+  - git
+version: 1.0.0
 ---
 
 # 代码开发命名规范

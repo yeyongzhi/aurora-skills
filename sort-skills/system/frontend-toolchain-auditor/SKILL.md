@@ -1,16 +1,15 @@
 ---
 name: frontend-toolchain-auditor
 description: 检查 Windows 本机前端开发工具、版本和全局依赖，核实稳定版升级、官方弃用及停止维护信息，生成中文环境体检报告。用户询问 Git/Node/npm/pnpm/Yarn/Bun 版本、全局安装了哪些包、哪些可升级或已淘汰、前端环境体检时使用；不用于项目依赖审计或自动升级软件。
-metadata:
-  platform: windows
-  tags:
-    - frontend
-    - nodejs
-    - git
-    - package-manager
-    - version-audit
-    - powershell
-  version: 0.2.0
+platform: windows
+tags:
+  - frontend
+  - nodejs
+  - git
+  - package-manager
+  - version-audit
+  - powershell
+version: 0.2.0
 ---
 
 # 前端开发环境体检

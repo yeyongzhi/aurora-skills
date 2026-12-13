@@ -1,15 +1,14 @@
 ---
 name: frontend-build-packaging
 description: 按约定输出目录、环境与版本命名规则构建前端静态产物，并生成解压后直接包含产物内容的 ZIP。用户要求前端构建、打包 dist、测试包、生产包或 frontend build/package 时使用；不用于仅启动开发预览、安装包制作或自动发布。
-metadata:
-  platform: all
-  tags:
-    - frontend
-    - build
-    - packaging
-    - dist
-    - zip
-  version: 0.2.0
+platform: all
+tags:
+  - frontend
+  - build
+  - packaging
+  - dist
+  - zip
+version: 0.2.0
 ---
 
 # 前端构建打包规范
