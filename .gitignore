@@ -6,6 +6,7 @@ Thumbs.db
 scripts/skill-targets.json
 site/node_modules/
 site/dist/
+site/data/skills.js
 site/.npm-cache/
 site/.pnpm-cache/
 site/.pnpm-store/

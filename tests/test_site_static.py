@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import importlib.util
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -37,7 +39,12 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("decodeURIComponent(window.location.hash.slice(1))", store)
 
     def test_bundle_has_no_volatile_timestamp(self) -> None:
-        bundle = (SITE / "data" / "skills.js").read_text(encoding="utf-8")
+        sys.path.insert(0, str(ROOT / "scripts"))
+        spec = importlib.util.spec_from_file_location("build_site_static_test", ROOT / "scripts" / "build-site.py")
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        bundle = module.render_bundle(module.build(ROOT))
         payload = json.loads(bundle.removeprefix("window.__SKILLS__ = ").removesuffix(";\n"))
         self.assertNotIn("generatedAt", payload)
         self.assertEqual(1, payload["schemaVersion"])

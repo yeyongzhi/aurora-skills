@@ -27,7 +27,6 @@ import {
 } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ButtonGroup } from '@/components/ui/button-group'
 import { Separator } from '@/components/ui/separator'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -91,6 +90,9 @@ const markdownDocument = computed(() => {
     FORBID_ATTR: ['style'],
   })
   const document = new DOMParser().parseFromString(safeHtml, 'text/html')
+  // 页面简介已经显示同名标题，正文只去掉完全重复的首个一级标题。
+  const first = document.body.firstElementChild
+  if (first?.tagName === 'H1' && first.textContent?.trim() === title.value) first.remove()
   const headings: OutlineHeading[] = []
   const stack: OutlineHeading[] = []
   document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((element, index) => {
@@ -226,10 +228,10 @@ onUnmounted(() => { if (syncCopyTimer) clearTimeout(syncCopyTimer) })
               <TabsTrigger value="raw" class="px-3 text-xs">源码</TabsTrigger>
             </TabsList>
           </Tabs>
-          <ButtonGroup aria-label="收藏与复制">
+          <div class="reader-utilities" role="group" aria-label="收藏与复制">
             <Tooltip>
               <TooltipTrigger as-child>
-                <Button variant="outline" size="icon" class="icon-control" :aria-label="isFavorite ? '取消收藏' : '收藏此文件'" @click="emit('toggleFavorite')">
+                <Button variant="ghost" size="icon" class="icon-control" :aria-label="isFavorite ? '取消收藏' : '收藏此文件'" @click="emit('toggleFavorite')">
                   <Star :size="15" :fill="isFavorite ? 'currentColor' : 'none'" :class="isFavorite ? 'text-primary' : ''" />
                 </Button>
               </TooltipTrigger>
@@ -237,7 +239,7 @@ onUnmounted(() => { if (syncCopyTimer) clearTimeout(syncCopyTimer) })
             </Tooltip>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button variant="outline" size="default" class="action-button" aria-label="复制 Skill 名称" @click="emit('copyName')">
+              <Button variant="ghost" size="default" class="action-button" aria-label="复制 Skill 名称" @click="emit('copyName')">
                 <Check v-if="nameCopied" data-icon="inline-start" />
                 <Copy v-else data-icon="inline-start" />
                 <span class="desktop-label">{{ nameCopied ? '已复制名称' : '复制名称' }}</span>
@@ -247,7 +249,7 @@ onUnmounted(() => { if (syncCopyTimer) clearTimeout(syncCopyTimer) })
           </Tooltip>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button variant="outline" size="default" class="action-button" aria-label="复制文件内容" @click="emit('copy')">
+              <Button variant="outline" size="default" class="action-button reader-copy-primary" aria-label="复制文件内容" @click="emit('copy')">
                 <Check v-if="copied" :size="14" />
                 <Copy v-else :size="14" />
                 <span class="desktop-label">{{ copied ? '已复制' : '复制内容' }}</span>
@@ -257,7 +259,7 @@ onUnmounted(() => { if (syncCopyTimer) clearTimeout(syncCopyTimer) })
           </Tooltip>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button variant="outline" size="default" class="action-button" aria-label="复制同步命令" @click="copySyncCommand">
+              <Button variant="ghost" size="default" class="action-button" aria-label="复制同步命令" @click="copySyncCommand">
                 <Check v-if="isSyncCopied" :size="14" />
                 <Terminal v-else :size="14" />
                 <span class="desktop-label">{{ isSyncCopied ? '已复制命令' : '同步命令' }}</span>
@@ -265,7 +267,7 @@ onUnmounted(() => { if (syncCopyTimer) clearTimeout(syncCopyTimer) })
             </TooltipTrigger>
             <TooltipContent>复制 link-skills.ps1 同步命令，把仓库 Skill 链接到本机 Agent 目录</TooltipContent>
           </Tooltip>
-          </ButtonGroup>
+          </div>
         </div>
       </header>
 

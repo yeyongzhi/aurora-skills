@@ -98,13 +98,12 @@ pnpm run build
 
 ```powershell
 python -m pip install -r requirements.txt
-python scripts/build-site.py
 cd site
 pnpm install
 pnpm dev --configLoader native
 ```
 
-Skill 内容更新后，本地运行 `python scripts/build-site.py` 刷新浏览数据；同步功能不依赖此步骤。`pnpm run build` 会自动生成数据、检查类型并构建到 `site/dist/`。
+本地开发预览在页面刷新时自动生成最新浏览数据；生成失败时页面会显示错误。`site/data/skills.js` 是本地生成文件，不纳入 Git；同步 Skill 不依赖它。`pnpm run build` 会自动生成数据、检查类型并构建到 `site/dist/`。正式站点需要重新构建并部署后才会更新。
 
 GitHub Actions 在 PR 中校验和构建，在主分支推送后部署同一份产物到 Pages。首次启用需要在仓库 Settings → Pages 中选择 GitHub Actions；仓库地址和 Pages 路径由使用者自行配置。
 

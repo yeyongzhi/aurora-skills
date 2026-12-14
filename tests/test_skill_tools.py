@@ -57,7 +57,7 @@ class SkillToolsTests(unittest.TestCase):
             self.assertTrue(build_site.bundle_matches(before_commit, after_commit))
             self.assertFalse(build_site.bundle_matches("window.__SKILLS__ = invalid;", after_commit))
             self.assertFalse(build_site.bundle_matches("window.__SKILLS__ = {};", after_commit))
-            # Real source edits must still require the tracked bundle to be rebuilt.
+            # Real source edits must still make the previous bundle stale.
             with (skill_dir / "SKILL.md").open("a", encoding="utf-8") as stream:
                 stream.write("\nNew feature documentation.\n")
             self.assertFalse(build_site.bundle_matches(before_commit, build_site.build(root)))

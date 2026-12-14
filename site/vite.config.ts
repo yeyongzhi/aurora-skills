@@ -4,18 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, type Plugin, type ViteDevServer } from 'vite'
 
-function skillsDataWatcher(): Plugin {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let running = false
-  let pending = false
-  const debounceMs = 400
+function skillsDataOnRefresh(): Plugin {
+  let queue: Promise<void> = Promise.resolve()
 
-  const runBuildSite = (server: ViteDevServer) => {
-    if (running) {
-      pending = true
-      return
-    }
-    running = true
+  const runBuildSite = (server: ViteDevServer): Promise<void> => new Promise((resolve, reject) => {
     const script = fileURLToPath(new URL('../scripts/build-site.py', import.meta.url))
     const child = spawn('python', [script], {
       cwd: fileURLToPath(new URL('.', import.meta.url)),
@@ -29,47 +21,44 @@ function skillsDataWatcher(): Plugin {
     child.stderr.on('data', (chunk) => {
       output += chunk
     })
-    child.on('error', (error) => {
-      running = false
-      server.config.logger.error(`[skills-data] 生成脚本执行失败：${error.message}`)
-    })
+    child.on('error', reject)
     child.on('close', (code) => {
-      running = false
       const text = output.trim()
       if (code === 0) {
         if (text.includes('已生成')) {
           server.config.logger.info(`[skills-data] ${text}`, { timestamp: true })
         }
+        server.moduleGraph.invalidateAll()
+        resolve()
       } else {
-        server.config.logger.error(`[skills-data] 生成失败（exit ${code}）：\n${text}`)
-      }
-      if (pending) {
-        pending = false
-        runBuildSite(server)
+        reject(new Error(`生成失败（exit ${code}）：\n${text}`))
       }
     })
-  }
+  })
 
   return {
-    name: 'aurora-skills-data-watcher',
+    name: 'aurora-skills-data-on-refresh',
     apply: 'serve',
     configureServer(server) {
-      const skillsRoot = fileURLToPath(new URL('../sort-skills', import.meta.url))
-      server.watcher.add(skillsRoot)
-      const schedule = () => {
-        clearTimeout(timer)
-        timer = setTimeout(() => runBuildSite(server), debounceMs)
-      }
-      server.watcher.on('change', schedule)
-      server.watcher.on('add', schedule)
-      server.watcher.on('unlink', schedule)
+      server.middlewares.use((req, res, next) => {
+        if (req.method !== 'GET' || !req.headers.accept?.includes('text/html')) return next()
+        const build = queue.then(() => runBuildSite(server))
+        queue = build.catch(() => {})
+        void build.then(() => next()).catch((error: unknown) => {
+          const message = error instanceof Error ? error.message : String(error)
+          server.config.logger.error(`[skills-data] ${message}`)
+          res.statusCode = 500
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+          res.end(`技能数据同步失败：${message}`)
+        })
+      })
     },
   }
 }
 
 export default defineConfig({
   base: process.env.PAGES_BASE ?? '/',
-  plugins: [vue(), tailwindcss(), skillsDataWatcher()],
+  plugins: [vue(), tailwindcss(), skillsDataOnRefresh()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

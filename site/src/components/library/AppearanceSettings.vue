@@ -31,7 +31,7 @@ function updateRadius(value: unknown) {
         <h3 id="settings-color" class="mb-3 text-sm font-medium">主题色</h3>
         <div class="flex flex-wrap gap-2">
           <Button v-for="item in themeColors" :key="item.value" variant="outline" :aria-pressed="color === item.value" :class="color === item.value ? 'border-primary ring-1 ring-primary' : ''" @click="color = item.value">
-            <span class="size-3 rounded-full" :style="{ background: item.light }" aria-hidden="true" />
+            <span class="size-3 rounded-full" :style="{ background: item.base }" aria-hidden="true" />
             {{ item.label }}
           </Button>
         </div>

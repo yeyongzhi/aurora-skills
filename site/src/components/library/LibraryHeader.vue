@@ -48,10 +48,7 @@ const skillEntries = computed(() => (skillsPayload?.categories ?? [])
   <header class="topbar">
     <a class="brand" :href="baseUrl" aria-label="aurora-skills 首页">
       <span class="brand-mark" aria-hidden="true">A</span>
-      <span>
-        <span class="brand-name">aurora-skills</span>
-        <span class="brand-caption">Curated skill library</span>
-      </span>
+      <span class="brand-name">aurora-skills</span>
     </a>
 
     <div class="topbar-search">
